@@ -9,6 +9,9 @@ and this project adheres to customized Semantic Versioning e.g.: `verawood-rg.1`
 [Unreleased]
 ************
 
+[release/verawood-rg.1] - 2026-12-08
+************************************
+
 Added:
 ======
 * Sync the bulk-email TinyMCE editor surface with the live dark ``theme-variant`` cookie (ENG-63)

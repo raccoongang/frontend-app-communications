@@ -9,6 +9,13 @@ and this project adheres to customized Semantic Versioning e.g.: `verawood-rg.1`
 [Unreleased]
 ************
 
+Fixed:
+======
+* Keep TinyMCE content styles off the Send an email page, so it uses the brand font and the
+  editor surface gets its content styles (VERA-102). Vendors upstream ``master``'s
+  ``tinyMCEStyles.js`` (openedx/frontend-app-communications#286) — drop it when we rebase onto
+  a release that already contains that commit.
+
 [release/verawood-rg.1] - 2026-12-08
 ************************************
 

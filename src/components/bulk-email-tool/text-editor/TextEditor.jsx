@@ -17,8 +17,7 @@ import 'tinymce/plugins/image';
 import 'tinymce/plugins/codesample';
 import '@edx/tinymce-language-selector';
 
-import contentUiCss from 'tinymce/skins/ui/oxide/content.css?raw';
-import contentCss from 'tinymce/skins/content/default/content.css?raw';
+import tinyMCEStyles from './tinyMCEStyles';
 
 // The editor writing surface is a same-origin <iframe> that loads ONLY `content_style`
 // (never the page's dark Paragon variant), so by default it renders black text on the
@@ -30,9 +29,6 @@ import contentCss from 'tinymce/skins/content/default/content.css?raw';
 // `theme-variant=dark` cookie is set, remove it otherwise — so it works regardless of
 // activation timing and switches both ways. (Mirrors authoring TinyMceWidget /
 // discussions TinyMCEEditor, but reactive rather than init-only.)
-//
-// The teak fork additionally cited `contentUiCss`/`contentCss` stringifying to
-// "[object Object]"; Verawood imports both with `?raw`, so that no longer applies.
 const DARK_CONTENT_CSS = `
   body, body.mce-content-body {
     background-color: #212529 !important;
@@ -106,7 +102,7 @@ export default function TextEditor(props) {
           'formatselect fontselect bold italic underline forecolor | codesample bullist numlist alignleft aligncenter alignright alignjustify indent | blockquote link image code ',
         skin: false,
         content_css: false,
-        content_style: `${contentUiCss.toString()}\n${contentCss.toString()}`,
+        content_style: tinyMCEStyles,
         extended_valid_elements: 'span[lang|id] -span',
         block_unsupported_drop: false,
         image_advtab: true,
